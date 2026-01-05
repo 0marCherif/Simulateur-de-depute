@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Député Simulator — Votez comme à l'Assemblée</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Écran d'accueil -->
+    <section id="screen-intro" class="screen active">
+        <div class="intro-bg">
+            <div class="hemicycle-silhouette"></div>
+        </div>
+        <div class="intro-content">
+            <div class="tricolore-bar"></div>
+            <h1 class="main-title">
+                <span class="title-sub">Bienvenue à l'</span>
+                <span class="title-main">Assemblée Nationale</span>
+            </h1>
+            <p class="intro-tagline">Incarnez un député. Votez sur des textes réels.<br>Découvrez vos affinités politiques.</p>
+            
+            <div class="intro-features">
+                <div class="feature">
+                    <div class="feature-icon">📜</div>
+                    <span>15 votes réels</span>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏛️</div>
+                    <span>6 groupes parlementaires</span>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <span>Analyse détaillée</span>
+                </div>
+            </div>
+            
+            <button id="btn-start" class="btn-primary">
+                <span>Entrer dans l'Hémicycle</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+            
+            <p class="intro-disclaimer">Simulation basée sur des votes réels de l'Assemblée nationale française</p>
+        </div>
+    </section>
+
+    <!-- Écran de vote -->
+    <section id="screen-vote" class="screen">
+        <header class="vote-header">
+            <div class="header-left">
+                <div class="republic-emblem">RF</div>
+                <div class="header-text">
+                    <span class="header-title">Assemblée Nationale</span>
+                    <span class="header-subtitle">XVIe Législature</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="progress-info">
+                    <span id="vote-counter">Vote 1/15</span>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="vote-main">
+            <div class="vote-document">
+                <div class="document-header">
+                    <span class="document-type" id="doc-type">PROJET DE LOI</span>
+                    <span class="document-date" id="doc-date">2024</span>
+                </div>
+                
+                <h2 class="document-title" id="doc-title">Titre du texte</h2>
+                
+                <div class="document-body">
+                    <div class="document-context">
+                        <h3>Contexte</h3>
+                        <p id="doc-context">Description du contexte...</p>
+                    </div>
+                    
+                    <div class="document-content">
+                        <h3>Contenu du texte</h3>
+                        <p id="doc-content">Contenu détaillé...</p>
+                    </div>
+                    
+                    <div class="document-stakes">
+                        <h3>Enjeux</h3>
+                        <p id="doc-stakes">Les enjeux...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vote-panel">
+                <div class="speaker-stand">
+                    <div class="microphone"></div>
+                </div>
+                
+                <h3 class="vote-question">Quel est votre vote ?</h3>
+                
+                <div class="vote-buttons">
+                    <button class="vote-btn vote-pour" data-vote="pour">
+                        <span class="vote-icon">✓</span>
+                        <span class="vote-label">Pour</span>
+                        <span class="vote-sublabel">J'approuve ce texte</span>
+                    </button>
+                    
+                    <button class="vote-btn vote-abstention" data-vote="abstention">
+                        <span class="vote-icon">○</span>
+                        <span class="vote-label">Abstention</span>
+                        <span class="vote-sublabel">Je ne me prononce pas</span>
+                    </button>
+                    
+                    <button class="vote-btn vote-contre" data-vote="contre">
+                        <span class="vote-icon">✗</span>
+                        <span class="vote-label">Contre</span>
+                        <span class="vote-sublabel">Je rejette ce texte</span>
+                    </button>
+                </div>
+                
+                <button id="btn-skip" class="btn-secondary">
+                    Passer ce vote
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <!-- Écran de résultats -->
+    <section id="screen-results" class="screen">
+        <header class="results-header">
+            <div class="tricolore-bar"></div>
+            <h1>Vos Résultats</h1>
+            <p class="results-subtitle">Analyse de vos 15 votes</p>
+        </header>
+
+        <main class="results-main">
+            <div class="results-summary">
+                <div class="summary-card votes-cast">
+                    <span class="summary-number" id="total-pour">0</span>
+                    <span class="summary-label">Pour</span>
+                </div>
+                <div class="summary-card votes-cast">
+                    <span class="summary-number" id="total-abstention">0</span>
+                    <span class="summary-label">Abstention</span>
+                </div>
+                <div class="summary-card votes-cast">
+                    <span class="summary-number" id="total-contre">0</span>
+                    <span class="summary-label">Contre</span>
+                </div>
+            </div>
+
+            <section class="results-section">
+                <h2>Votre compatibilité avec les groupes parlementaires</h2>
+                <div id="party-results" class="party-results">
+                    <!-- Rempli dynamiquement -->
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h2>Député(e) le/la plus proche de vous</h2>
+                <div id="closest-deputy" class="closest-deputy">
+                    <!-- Rempli dynamiquement -->
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h2>Détail de vos votes</h2>
+                <div id="votes-detail" class="votes-detail">
+                    <!-- Rempli dynamiquement -->
+                </div>
+            </section>
+
+            <div class="results-actions">
+                <button id="btn-restart" class="btn-primary">
+                    <span>Recommencer la simulation</span>
+                </button>
+                <button id="btn-share" class="btn-secondary">
+                    Partager mes résultats
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

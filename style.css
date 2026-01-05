@@ -1,0 +1,1027 @@
+/* ============================================
+   DÉPUTÉ SIMULATOR - Styles
+   Design inspiré de l'Assemblée nationale
+   ============================================ */
+
+:root {
+    /* Couleurs République française */
+    --bleu-france: #000091;
+    --rouge-france: #e1000f;
+    --blanc: #ffffff;
+    
+    /* Palette étendue */
+    --or-republique: #c9b037;
+    --or-clair: #dfc86b;
+    --bois-hemicycle: #8b4513;
+    --bois-clair: #d4a76a;
+    --velours-rouge: #722f37;
+    --marbre: #f5f5f0;
+    --marbre-fonce: #e8e8e0;
+    
+    /* Texte */
+    --texte-primaire: #1a1a2e;
+    --texte-secondaire: #4a4a6a;
+    --texte-clair: #6b6b8a;
+    
+    /* Votes */
+    --vert-pour: #0d7a3e;
+    --vert-pour-hover: #0a5f30;
+    --jaune-abstention: #e6a800;
+    --jaune-abstention-hover: #cc9600;
+    --rouge-contre: #c41e3a;
+    --rouge-contre-hover: #a01830;
+    
+    /* Partis politiques */
+    --lfi: #cc2443;
+    --ps: #ff8080;
+    --eelv: #00c000;
+    --re: #ffcc00;
+    --lr: #0066cc;
+    --rn: #0d378a;
+    
+    /* Espacements */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    
+    /* Ombres */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+/* Reset et base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--marbre);
+    color: var(--texte-primaire);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Écrans */
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================================
+   ÉCRAN D'INTRODUCTION
+   ============================================ */
+
+#screen-intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%);
+    overflow: hidden;
+}
+
+.intro-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.hemicycle-silhouette {
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 80%;
+    background: 
+        radial-gradient(ellipse 100% 100% at 50% 100%, 
+            rgba(139, 69, 19, 0.3) 0%,
+            rgba(139, 69, 19, 0.1) 40%,
+            transparent 70%);
+    opacity: 0.8;
+}
+
+.hemicycle-silhouette::before {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 60%;
+    border: 3px solid rgba(201, 176, 55, 0.2);
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+}
+
+.hemicycle-silhouette::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 40%;
+    border: 2px solid rgba(201, 176, 55, 0.15);
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    max-width: 700px;
+}
+
+.tricolore-bar {
+    width: 120px;
+    height: 6px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(90deg, 
+        var(--bleu-france) 33.33%, 
+        var(--blanc) 33.33%, 
+        var(--blanc) 66.66%, 
+        var(--rouge-france) 66.66%);
+    border-radius: 3px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.main-title {
+    margin-bottom: 1.5rem;
+}
+
+.title-sub {
+    display: block;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--or-clair);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.title-main {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--blanc);
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    line-height: 1.1;
+}
+
+.intro-tagline {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+}
+
+.intro-features {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.feature span {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--or-republique) 0%, var(--or-clair) 100%);
+    color: var(--texte-primaire);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(201, 176, 55, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl), 0 0 40px rgba(201, 176, 55, 0.4);
+}
+
+.btn-primary svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover svg {
+    transform: translateX(4px);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    color: var(--texte-secondaire);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.25);
+}
+
+.intro-disclaimer {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ============================================
+   ÉCRAN DE VOTE
+   ============================================ */
+
+#screen-vote {
+    background: 
+        linear-gradient(180deg, var(--marbre) 0%, var(--marbre-fonce) 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+#screen-vote.active {
+    display: flex;
+}
+
+.vote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--bleu-france);
+    color: var(--blanc);
+    box-shadow: var(--shadow-md);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.republic-emblem {
+    width: 45px;
+    height: 45px;
+    background: var(--blanc);
+    color: var(--bleu-france);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.header-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.progress-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+#vote-counter {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--or-republique), var(--or-clair));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+.vote-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Document de vote */
+.vote-document {
+    background: var(--blanc);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from { 
+        opacity: 0; 
+        transform: translateX(-30px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0);
+    }
+}
+
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--bleu-france) 0%, #000070 100%);
+    color: var(--blanc);
+}
+
+.document-type {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.15);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.document-date {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.document-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--texte-primaire);
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    line-height: 1.4;
+}
+
+.document-body {
+    padding: 1.5rem;
+}
+
+.document-body h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--bleu-france);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.document-body h3::before {
+    content: '';
+    width: 3px;
+    height: 1em;
+    background: var(--or-republique);
+    border-radius: 2px;
+}
+
+.document-context,
+.document-content,
+.document-stakes {
+    margin-bottom: 1.5rem;
+}
+
+.document-body p {
+    color: var(--texte-secondaire);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Panel de vote */
+.vote-panel {
+    background: var(--blanc);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from { 
+        opacity: 0; 
+        transform: translateX(30px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0);
+    }
+}
+
+.speaker-stand {
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(180deg, var(--bois-clair) 0%, var(--bois-hemicycle) 100%);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.speaker-stand::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -15px;
+    right: -15px;
+    height: 10px;
+    background: var(--bois-hemicycle);
+    border-radius: var(--radius-sm);
+}
+
+.microphone {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 40px;
+    background: #333;
+    border-radius: 4px;
+}
+
+.microphone::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 20px;
+    background: #222;
+    border-radius: 8px 8px 4px 4px;
+}
+
+.vote-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--texte-primaire);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.vote-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.vote-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--marbre);
+    text-align: left;
+}
+
+.vote-btn:hover {
+    transform: translateX(5px);
+}
+
+.vote-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.vote-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: block;
+}
+
+.vote-sublabel {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    display: block;
+    margin-top: 0.2rem;
+}
+
+/* Bouton POUR */
+.vote-pour {
+    border-color: var(--vert-pour);
+}
+
+.vote-pour .vote-icon {
+    background: var(--vert-pour);
+    color: white;
+}
+
+.vote-pour:hover {
+    background: rgba(13, 122, 62, 0.1);
+    box-shadow: 0 4px 20px rgba(13, 122, 62, 0.2);
+}
+
+/* Bouton ABSTENTION */
+.vote-abstention {
+    border-color: var(--jaune-abstention);
+}
+
+.vote-abstention .vote-icon {
+    background: var(--jaune-abstention);
+    color: white;
+}
+
+.vote-abstention:hover {
+    background: rgba(230, 168, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(230, 168, 0, 0.2);
+}
+
+/* Bouton CONTRE */
+.vote-contre {
+    border-color: var(--rouge-contre);
+}
+
+.vote-contre .vote-icon {
+    background: var(--rouge-contre);
+    color: white;
+}
+
+.vote-contre:hover {
+    background: rgba(196, 30, 58, 0.1);
+    box-shadow: 0 4px 20px rgba(196, 30, 58, 0.2);
+}
+
+#btn-skip {
+    margin-top: auto;
+}
+
+/* ============================================
+   ÉCRAN DES RÉSULTATS
+   ============================================ */
+
+#screen-results {
+    background: linear-gradient(180deg, var(--bleu-france) 0%, var(--bleu-france) 300px, var(--marbre) 300px);
+}
+
+#screen-results.active {
+    display: block;
+}
+
+.results-header {
+    text-align: center;
+    padding: 3rem 2rem 4rem;
+    color: var(--blanc);
+}
+
+.results-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.results-subtitle {
+    opacity: 0.8;
+    font-size: 1.1rem;
+}
+
+.results-main {
+    max-width: 1000px;
+    margin: -2rem auto 0;
+    padding: 0 2rem 4rem;
+}
+
+.results-summary {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.summary-card {
+    background: var(--blanc);
+    padding: 1.5rem 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    animation: popIn 0.5s ease-out backwards;
+}
+
+.summary-card:nth-child(1) { animation-delay: 0.1s; }
+.summary-card:nth-child(2) { animation-delay: 0.2s; }
+.summary-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.summary-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--bleu-france);
+}
+
+.summary-label {
+    font-size: 0.95rem;
+    color: var(--texte-secondaire);
+    font-weight: 500;
+}
+
+.results-section {
+    background: var(--blanc);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.results-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--texte-primaire);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--marbre);
+}
+
+/* Résultats par parti */
+.party-results {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.party-item {
+    display: grid;
+    grid-template-columns: 200px 1fr 80px;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: var(--marbre);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.party-item:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.party-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.party-color {
+    width: 12px;
+    height: 40px;
+    border-radius: 6px;
+}
+
+.party-name {
+    font-weight: 600;
+    color: var(--texte-primaire);
+}
+
+.party-full-name {
+    font-size: 0.8rem;
+    color: var(--texte-clair);
+}
+
+.party-bar-container {
+    height: 24px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.party-bar {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 1s ease-out;
+}
+
+.party-score {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--texte-primaire);
+    text-align: right;
+}
+
+/* Député le plus proche */
+.closest-deputy {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--marbre) 0%, var(--marbre-fonce) 100%);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--or-republique);
+}
+
+.deputy-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--bleu-france);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--blanc);
+    flex-shrink: 0;
+}
+
+.deputy-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--texte-primaire);
+    margin-bottom: 0.25rem;
+}
+
+.deputy-party {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.deputy-match {
+    font-size: 1rem;
+    color: var(--texte-secondaire);
+}
+
+.deputy-match strong {
+    color: var(--vert-pour);
+    font-size: 1.2rem;
+}
+
+/* Détail des votes */
+.votes-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.vote-detail-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--marbre);
+    border-radius: var(--radius-md);
+    align-items: center;
+}
+
+.vote-detail-title {
+    font-weight: 500;
+    color: var(--texte-primaire);
+    font-size: 0.95rem;
+}
+
+.vote-detail-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.vote-detail-badge.pour {
+    background: rgba(13, 122, 62, 0.15);
+    color: var(--vert-pour);
+}
+
+.vote-detail-badge.abstention {
+    background: rgba(230, 168, 0, 0.15);
+    color: var(--jaune-abstention-hover);
+}
+
+.vote-detail-badge.contre {
+    background: rgba(196, 30, 58, 0.15);
+    color: var(--rouge-contre);
+}
+
+.vote-detail-badge.skip {
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--texte-clair);
+}
+
+/* Actions */
+.results-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.results-actions .btn-primary {
+    background: var(--bleu-france);
+    color: var(--blanc);
+    box-shadow: var(--shadow-md);
+}
+
+.results-actions .btn-primary:hover {
+    background: #000070;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .vote-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .vote-panel {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .vote-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .header-left {
+        flex-direction: column;
+    }
+    
+    .progress-info {
+        align-items: center;
+    }
+    
+    .progress-bar {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .vote-main {
+        padding: 1rem;
+    }
+    
+    .document-title {
+        font-size: 1.3rem;
+    }
+    
+    .intro-features {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .results-summary {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .summary-card {
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .party-item {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .party-score {
+        text-align: left;
+    }
+    
+    .closest-deputy {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .vote-buttons {
+        gap: 0.75rem;
+    }
+    
+    .vote-btn {
+        padding: 1rem;
+    }
+    
+    .vote-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .btn-primary {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
