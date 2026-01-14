@@ -39,7 +39,7 @@ class DeputeSimulator {
             screen.classList.remove('active');
         });
         this.screens[screenName].classList.add('active');
-        window.scrollTo(0, 0);
+        this.screens[screenName].scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     
     startGame() {
